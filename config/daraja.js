@@ -17,6 +17,28 @@ Supports:
 =========================================================
 */
 
+/*
+=========================================================
+CLEAN ENV VALUE
+=========================================================
+
+Pasting a value into a hosting dashboard easily carries a
+space or a line break with it, and Safaricom then rejects
+the request with something that looks nothing like
+"your credential has a space in it" — B2C answers
+"The initiator information is invalid" (2001).
+=========================================================
+*/
+
+function clean(value) {
+
+    return typeof value === "string"
+        ? value.trim()
+        : value;
+
+}
+
+
 const DARajaConfig = {
 
     /*
@@ -26,10 +48,10 @@ const DARajaConfig = {
     */
 
     consumerKey:
-        process.env.MPESA_CONSUMER_KEY,
+        clean(process.env.MPESA_CONSUMER_KEY),
 
     consumerSecret:
-        process.env.MPESA_CONSUMER_SECRET,
+        clean(process.env.MPESA_CONSUMER_SECRET),
 
 
     /*
@@ -39,10 +61,10 @@ const DARajaConfig = {
     */
 
     shortCode:
-        process.env.MPESA_SHORTCODE,
+        clean(process.env.MPESA_SHORTCODE),
 
     passKey:
-        process.env.MPESA_PASSKEY,
+        clean(process.env.MPESA_PASSKEY),
 
 
     /*
@@ -52,7 +74,7 @@ const DARajaConfig = {
     */
 
     callbackUrl:
-        process.env.CALLBACK_URL,
+        clean(process.env.CALLBACK_URL),
 
 
     /*
@@ -62,7 +84,7 @@ const DARajaConfig = {
     */
 
     oauthUrl:
-        process.env.MPESA_OAUTH_URL ||
+        clean(process.env.MPESA_OAUTH_URL) ||
         "https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials",
 
 
@@ -73,7 +95,7 @@ const DARajaConfig = {
     */
 
     stkPushUrl:
-        process.env.MPESA_STK_PUSH_URL ||
+        clean(process.env.MPESA_STK_PUSH_URL) ||
         "https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest",
 
 
@@ -92,7 +114,7 @@ const DARajaConfig = {
     */
 
     b2cUrl:
-        process.env.MPESA_B2C_URL ||
+        clean(process.env.MPESA_B2C_URL) ||
         "https://api.safaricom.co.ke/mpesa/b2c/v1/paymentrequest",
 
 
@@ -105,8 +127,8 @@ const DARajaConfig = {
     */
 
     b2cShortCode:
-        process.env.MPESA_B2C_SHORTCODE ||
-        process.env.MPESA_SHORTCODE,
+        clean(process.env.MPESA_B2C_SHORTCODE) ||
+        clean(process.env.MPESA_SHORTCODE),
 
 
     /*
@@ -119,7 +141,7 @@ const DARajaConfig = {
     */
 
     initiatorName:
-        process.env.MPESA_B2C_INITIATOR_NAME,
+        clean(process.env.MPESA_B2C_INITIATOR_NAME),
 
 
     /*
@@ -134,7 +156,7 @@ const DARajaConfig = {
     */
 
     securityCredential:
-        process.env.MPESA_B2C_SECURITY_CREDENTIAL,
+        clean(process.env.MPESA_B2C_SECURITY_CREDENTIAL),
 
 
     /*
@@ -144,7 +166,7 @@ const DARajaConfig = {
     */
 
     b2cTimeoutUrl:
-        process.env.MPESA_B2C_TIMEOUT_URL ||
+        clean(process.env.MPESA_B2C_TIMEOUT_URL) ||
         `${process.env.BACKEND_BASE_URL}/api/webhooks/mpesa/b2c/timeout`,
 
 
@@ -155,7 +177,7 @@ const DARajaConfig = {
     */
 
     b2cResultUrl:
-        process.env.MPESA_B2C_RESULT_URL ||
+        clean(process.env.MPESA_B2C_RESULT_URL) ||
         `${process.env.BACKEND_BASE_URL}/api/webhooks/mpesa/b2c`,
 
 
@@ -164,8 +186,8 @@ const DARajaConfig = {
     */
 
     b2cCallbackUrl:
-        process.env.MPESA_B2C_CALLBACK_URL ||
-        process.env.MPESA_B2C_RESULT_URL ||
+        clean(process.env.MPESA_B2C_CALLBACK_URL) ||
+        clean(process.env.MPESA_B2C_RESULT_URL) ||
         `${process.env.BACKEND_BASE_URL}/api/webhooks/mpesa/b2c`,
 
 };
