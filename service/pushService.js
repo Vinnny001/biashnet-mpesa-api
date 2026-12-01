@@ -13,7 +13,7 @@ const {
  * falls back to a default channel at IMPORTANCE_DEFAULT, which never
  * shows a heads-up banner regardless of what's sent here.
  */
-const ANDROID_NOTIFICATION_CHANNEL_ID = "biashnet_default";
+const ANDROID_NOTIFICATION_CHANNEL_ID = "biashnet_alerts";
 
 
 /*
@@ -129,7 +129,9 @@ async function sendPush(userId, { title, message, data = {} }) {
       deliver immediately (vs "normal", which Android/FCM may
       batch and delay); channelId is what actually produces
       the heads-up banner on the device, driven by that
-      channel's own IMPORTANCE_HIGH set at creation time.
+      channel's own IMPORTANCE_MAX set at creation time.
+      The notification priority does the same on phones
+      older than Android 8, which ignore channels.
       */
       android: {
 
@@ -139,6 +141,14 @@ async function sendPush(userId, { title, message, data = {} }) {
 
           channelId:
             ANDROID_NOTIFICATION_CHANNEL_ID,
+
+          priority: "max",
+
+          visibility: "public",
+
+          defaultSound: true,
+
+          defaultVibrateTimings: true,
 
         },
 
