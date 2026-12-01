@@ -2697,18 +2697,28 @@ async function getDashboard(
         products.length;
 
 
+    /*
+    Live means buyers can see it: approved AND switched on.
+    isActive is only the seller's own on/off switch, so
+    counting it alone included listings still under review
+    or rejected. Same rule as the backend's
+    isPubliclyAvailable (src/services/productService.js).
+    */
+
+    const isLive =
+        (product) =>
+            ["approved", "active"].includes(
+                String(product.status || "").trim().toLowerCase()
+            ) &&
+            product.isActive === true;
+
+
     const activeProducts =
-        products.filter(
-            product =>
-                product.isActive === true
-        ).length;
+        products.filter(isLive).length;
 
 
     const inactiveProducts =
-        products.filter(
-            product =>
-                product.isActive !== true
-        ).length;
+        totalProducts - activeProducts;
 
 
     const totalStock =
