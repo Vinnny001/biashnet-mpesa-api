@@ -230,8 +230,6 @@ const EMPLOYEE_ROLE_KEYS = [
 
     "marketing",
 
-    "admin",
-
     "logistics",
 
 ];

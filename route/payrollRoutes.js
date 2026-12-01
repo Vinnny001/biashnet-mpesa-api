@@ -27,7 +27,7 @@ router.post(
     "/run",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin"),
+    requireEmployeeRole("accountant"),
     run
 );
 
@@ -35,7 +35,7 @@ router.get(
     "/history/:employeeId",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin", "ceo"),
+    requireEmployeeRole("accountant", "ceo"),
     history
 );
 

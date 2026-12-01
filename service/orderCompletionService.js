@@ -94,7 +94,7 @@ SECURITY
 - Code can only be used once.
 - Wrong attempts are tracked.
 - Verification is performed by Biashnet logistics staff
-  (requireEmployeeRole("logistics","admin") on the route),
+  (requireEmployeeRole("logistics") on the route),
   not by any particular seller.
 - Settlement only happens after successful code verification
   (or, for non-compliant sellers, via the separate

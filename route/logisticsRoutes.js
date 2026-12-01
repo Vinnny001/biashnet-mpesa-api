@@ -43,7 +43,7 @@ router.get(
     "/pending-dropoffs",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("logistics", "admin"),
+    requireEmployeeRole("logistics"),
     listPending
 );
 
@@ -51,7 +51,7 @@ router.get(
     "/ready-for-delivery",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("logistics", "admin"),
+    requireEmployeeRole("logistics"),
     listReady
 );
 
@@ -59,7 +59,7 @@ router.post(
     "/orders/:orderId/out-for-delivery",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("logistics", "admin"),
+    requireEmployeeRole("logistics"),
     dispatchOrder
 );
 
@@ -67,7 +67,7 @@ router.get(
     "/sub-orders/:subOrderId",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("logistics", "admin"),
+    requireEmployeeRole("logistics"),
     getOne
 );
 
@@ -75,7 +75,7 @@ router.post(
     "/sub-orders/:subOrderId/confirm-dropoff",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("logistics", "admin"),
+    requireEmployeeRole("logistics"),
     confirm
 );
 
@@ -83,7 +83,7 @@ router.get(
     "/orders/:orderId/sub-orders",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("logistics", "admin"),
+    requireEmployeeRole("logistics"),
     listForOrder
 );
 

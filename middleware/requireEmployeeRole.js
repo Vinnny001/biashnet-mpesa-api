@@ -12,14 +12,13 @@ router.post(
     "/",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("hr", "admin"),
+    requireEmployeeRole("hr", "ceo"),
     controllerFn
 );
 
-An employee with roles.admin === true is treated as
-always authorized, mirroring how "admin" acts as a
-super-role for HR-adjacent actions elsewhere in this
-codebase.
+There is no catch-all work role: Admin is its own
+account, signed into separately, so an old roles.admin
+flag on an employee record grants nothing here.
 =========================================================
 */
 
@@ -29,11 +28,9 @@ function requireEmployeeRole(...allowedRoles) {
 
         const roles = req.employee?.roles || {};
 
-        const isAdmin = roles.admin === true;
-
         const hasAllowedRole = allowedRoles.some((role) => roles[role] === true);
 
-        if (!isAdmin && !hasAllowedRole) {
+        if (!hasAllowedRole) {
 
             return res.status(403).json({
 

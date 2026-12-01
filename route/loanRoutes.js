@@ -39,7 +39,7 @@ lenderRouter.post(
     "/",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin"),
+    requireEmployeeRole("accountant"),
     createLenderHandler
 );
 
@@ -47,7 +47,7 @@ lenderRouter.get(
     "/",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin", "ceo"),
+    requireEmployeeRole("accountant", "ceo"),
     listLendersHandler
 );
 
@@ -56,7 +56,7 @@ router.post(
     "/",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin"),
+    requireEmployeeRole("accountant"),
     createLoanHandler
 );
 
@@ -64,7 +64,7 @@ router.get(
     "/",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin", "ceo"),
+    requireEmployeeRole("accountant", "ceo"),
     listLoansHandler
 );
 
@@ -72,7 +72,7 @@ router.post(
     "/:loanId/repayments",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin"),
+    requireEmployeeRole("accountant"),
     repayLoan
 );
 

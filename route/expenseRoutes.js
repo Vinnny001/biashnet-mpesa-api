@@ -28,7 +28,7 @@ router.post(
     "/",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin"),
+    requireEmployeeRole("accountant"),
     create
 );
 
@@ -36,7 +36,7 @@ router.get(
     "/",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin", "ceo"),
+    requireEmployeeRole("accountant", "ceo"),
     list
 );
 

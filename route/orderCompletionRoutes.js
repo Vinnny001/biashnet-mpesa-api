@@ -49,7 +49,7 @@ router.post(
   "/:orderId/verify",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("logistics", "admin"),
+  requireEmployeeRole("logistics"),
   verifyCompletionCode
 );
 

@@ -28,7 +28,7 @@ router.get(
     "/",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("admin", "ceo"),
+    requireEmployeeRole("ceo"),
     list
 );
 
@@ -36,7 +36,7 @@ router.post(
     "/:requestId/approve",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("admin", "ceo"),
+    requireEmployeeRole("ceo"),
     approve
 );
 
@@ -44,7 +44,7 @@ router.post(
     "/:requestId/reject",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("admin", "ceo"),
+    requireEmployeeRole("ceo"),
     reject
 );
 

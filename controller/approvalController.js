@@ -100,12 +100,12 @@ async function approve(req, res) {
 
         const roles = req.employee.roles || {};
 
-        const isCeo = roles.ceo === true || roles.admin === true;
-
-        const isAdminLevel = roles.admin === true || roles.ceo === true;
-
-        const authorizedForLevel =
-            request.requiredLevel === "CEO" ? isCeo : isAdminLevel;
+        /*
+         * Both approval levels ("ADMIN" and "CEO") are approved by the
+         * CEO: there's no work-account admin role any more. The level
+         * stays on requests so existing records keep reading the same.
+         */
+        const authorizedForLevel = roles.ceo === true;
 
         if (!authorizedForLevel) {
 

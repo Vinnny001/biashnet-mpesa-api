@@ -37,7 +37,7 @@ router.get(
         }
 
         return employeeAuth(req, res, () =>
-            requireEmployeeRole("accountant", "admin", "ceo")(req, res, next)
+            requireEmployeeRole("accountant", "ceo")(req, res, next)
         );
 
     },
@@ -48,7 +48,7 @@ router.post(
     "/:investorId/payouts",
     requireAuth,
     employeeAuth,
-    requireEmployeeRole("accountant", "admin", "ceo"),
+    requireEmployeeRole("accountant", "ceo"),
     payout
 );
 
