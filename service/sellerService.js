@@ -2656,6 +2656,7 @@ async function getDashboard(
         shop,
         productResult,
         orderResult,
+        dropoffSnapshot,
     ] = await Promise.all([
 
         getShop(
@@ -2675,6 +2676,19 @@ async function getDashboard(
                 limit: 100
             }
         ),
+
+        /*
+        Items this seller still has to bring to the Biashnet
+        store — their most urgent job, with a 36-hour window.
+        Two equality filters need no composite index.
+        */
+        db
+            .collection(COLLECTIONS.SUB_ORDERS)
+            .where("sellerId", "==", sellerId)
+            .where("status", "==", "PENDING_DROPOFF")
+            .select("dropoffDeadline")
+            .get()
+            .catch(() => null),
 
     ]);
 
@@ -2719,6 +2733,58 @@ async function getDashboard(
 
     const inactiveProducts =
         totalProducts - activeProducts;
+
+
+    const statusOf =
+        (product) =>
+            String(product.status || "").trim().toLowerCase();
+
+
+    const pendingReviewProducts =
+        products.filter(
+            (product) => statusOf(product) === "pending"
+        ).length;
+
+
+    const rejectedProducts =
+        products.filter(
+            (product) => statusOf(product) === "rejected"
+        ).length;
+
+
+    // Live listings about to sell out (2 or fewer left).
+    const lowStockProducts =
+        products.filter(
+            (product) =>
+                isLive(product) &&
+                Number(product.stock || 0) <= 2
+        ).length;
+
+
+    /*
+    Drop-offs waiting, and the soonest deadline among them,
+    as an ISO string (null when there are none).
+    */
+    const dropoffDocs =
+        dropoffSnapshot ? dropoffSnapshot.docs : [];
+
+    const awaitingDropoff =
+        dropoffDocs.length;
+
+    const deadlines =
+        dropoffDocs
+            .map((doc) => doc.get("dropoffDeadline"))
+            .map((value) =>
+                value && typeof value.toDate === "function"
+                    ? value.toDate().getTime()
+                    : new Date(value).getTime()
+            )
+            .filter((ms) => Number.isFinite(ms));
+
+    const nextDropoffDeadline =
+        deadlines.length
+            ? new Date(Math.min(...deadlines)).toISOString()
+            : null;
 
 
     const totalStock =
@@ -2857,6 +2923,16 @@ async function getDashboard(
             activeProducts,
 
             inactiveProducts,
+
+            pendingReviewProducts,
+
+            rejectedProducts,
+
+            lowStockProducts,
+
+            awaitingDropoff,
+
+            nextDropoffDeadline,
 
             totalStock,
 
